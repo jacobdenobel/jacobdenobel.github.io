@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jacobdenobel.github.io/sitemap.xml

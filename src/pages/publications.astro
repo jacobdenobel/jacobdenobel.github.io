@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Publication from '../components/Publication.astro';
+import { publications } from '../lib/publications';
+const years = [...new Set(publications.map((p: any) => p.year))];
+const categories = [...new Set(publications.map((p: any) => p.category))];
+const topics = [...new Set(publications.flatMap((p: any) => p.topics))].sort();
+---
+<Layout title="Publications">
+  <section class="page-heading shell"><p class="eyebrow">Research output</p><h1>Publications<span class="name-period">.</span></h1><p>Papers, tutorials, and research software and data. Publication titles link to the corresponding records; citations are available below each entry.</p><div class="inline-links"><a href="/publications.bib" download>Download bibliography</a><a href="https://scholar.google.com/citations?user=21xtWHIAAAAJ&hl=en">Google Scholar</a></div></section>
+  <section class="shell publications-content">
+    <form class="publication-filters" role="search" onsubmit="return false"><div class="search-field"><label for="pub-search">Search publications</label><input id="pub-search" type="search" placeholder="Title, author, venue, or year" /></div><div><label for="pub-type">Publication type</label><select id="pub-type"><option value="">All types</option>{categories.map(c => <option value={c}>{c}</option>)}</select></div><div><label for="pub-topic">Research topic</label><select id="pub-topic"><option value="">All topics</option>{topics.map(t => <option value={t}>{t}</option>)}</select></div><button type="reset" class="text-button">Clear filters</button></form>
+    <p class="results-count" role="status" aria-live="polite"><span id="result-count">{publications.length}</span> publications</p>
+    <p id="no-results" hidden>No publications match these filters. Try another term or clear the filters.</p>
+    {years.map(year => <section class="publication-year" data-year-group><h2>{year}</h2><div>{publications.filter((p: any) => p.year === year).map((p: any) => <Publication publication={p} />)}</div></section>)}
+  </section>
+  <script>
+    const form = document.querySelector('.publication-filters') as HTMLFormElement;
+    const search = document.querySelector('#pub-search') as HTMLInputElement;
+    const type = document.querySelector('#pub-type') as HTMLSelectElement;
+    const topic = document.querySelector('#pub-topic') as HTMLSelectElement;
+    function filter() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let total = 0;
+      document.querySelectorAll<HTMLElement>('[data-publication]').forEach(p => {
+        const visible = terms.every(t => p.dataset.search!.includes(t)) && (!type.value || p.dataset.category === type.value) && (!topic.value || p.dataset.topics!.split('|').includes(topic.value));
+        p.hidden = !visible; if (visible) total++;
+      });
+      document.querySelectorAll<HTMLElement>('[data-year-group]').forEach(group => { group.hidden = !group.querySelector('[data-publication]:not([hidden])'); });
+      document.querySelector('#result-count')!.textContent = String(total);
+      (document.querySelector('#no-results') as HTMLElement).hidden = total !== 0;
+    }
+    form?.addEventListener('input', filter);
+    form?.addEventListener('reset', () => setTimeout(filter));
+    document.querySelectorAll<HTMLButtonElement>('.copy-bib').forEach(button => button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(button.dataset.bib!); button.textContent = 'Copied'; }
+      catch { button.textContent = 'Select the citation above to copy'; }
+    }));
+  </script>
+</Layout>

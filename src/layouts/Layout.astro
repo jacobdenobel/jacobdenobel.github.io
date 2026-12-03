@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { siteTheme } from '../data/site-config';
+const { title = 'Home', description = 'Jacob de Nobel, postdoctoral researcher at LIACS, Leiden University. Evolutionary and black-box optimization, research software, and computational auditory modelling.' } = Astro.props;
+const path = Astro.url.pathname;
+const navigation = [['/', 'Home'], ['/research/', 'Research'], ['/software/', 'Software'], ['/publications/', 'Publications'], ['/about/', 'About & CV']];
+const canonical = new URL(path === '/404/' ? '/404.html' : path, Astro.site);
+const pageTitle = title === 'Home' ? 'Jacob de Nobel' : title + ' | Jacob de Nobel';
+---
+<!doctype html>
+<html lang="en" data-theme={siteTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/social.png', Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:profile.name,url:Astro.site,jobTitle:profile.role,affiliation:{'@type':'Organization',name:'Leiden University'},sameAs:[profile.github,profile.scholar,profile.orcid,profile.linkedin]})} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-frame">
+      <header class="site-header">
+        <div class="header-profile">
+          <a class="profile-picture" href="/" aria-label="Jacob de Nobel, home"><img src="/images/jacob-de-nobel-full.png" width="240" height="240" alt="Jacob de Nobel" /></a>
+          <div class="profile-text"><a class="wordmark" href="/">Jacob de Nobel</a><p class="header-role">Postdoctoral researcher<br />LIACS, Leiden University</p></div>
+        </div>
+        <nav aria-label="Main navigation">{navigation.map(([href, label]) => <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}</nav>
+        <div class="header-links"><a href={profile.github}>GitHub</a><a href={profile.scholar}>Google Scholar</a><a href={'mailto:' + profile.email}>Email</a></div>
+      </header>
+      <div class="site-content">
+        <main id="main"><slot /></main>
+        <footer class="site-footer shell"><p>Jacob de Nobel · LIACS, Leiden University</p><div class="footer-links"><a href={'mailto:' + profile.email}>{profile.email}</a><a href={profile.orcid}>ORCID</a></div></footer>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Publication from '../components/Publication.astro';
+import { selectedPublications } from '../lib/publications';
+const featured = ['denobel2026integer', 'denobel2025spikes', 'denobel2025modcma'].map(id => selectedPublications.find((p: any) => p.id === id)).filter(Boolean);
+---
+<Layout>
+  <section class="home-intro shell">
+    <h1>Jacob de Nobel</h1>
+    <p>I'm a postdoctoral researcher at <a href="https://liacs.leidenuniv.nl/">LIACS, Leiden University</a>, working on evolutionary and black-box optimization. I develop optimization algorithms and research software, and collaborate on computational auditory modelling with LUMC.</p>
+    <p class="intro-links"><a href="/about/#cv">CV</a><a href="/publications/">Publications</a><a href="/software/">Software</a></p>
+  </section>
+  <section class="selected-work shell">
+    <h2>Research</h2>
+    <article class="work-row"><h3><a href="/research/optimization/">Evolution strategies</a></h3><div><p>I study how the components of evolution strategies affect their behaviour and performance. Much of this work uses Modular CMA-ES, a framework I developed for combining and configuring algorithmic components.</p><p>My research includes sampling and adaptation, restart strategies for global optimization, and methods for integer search spaces.</p><a class="text-link" href="/research/optimization/">Research and related papers</a></div></article>
+    <article class="work-row"><h3><a href="/research/benchmarking/">Benchmarking and research software</a></h3><div><p>I develop tools within IOHprofiler for running optimization experiments, recording detailed data, and analysing the results. My contributions include IOHexperimenter and work on IOHinspector and IOHanalyzer.</p><p>I also use data from optimization runs to study algorithm behaviour, predict performance, and support algorithm selection.</p><a class="text-link" href="/research/benchmarking/">Benchmarking and algorithm analysis</a></div></article>
+    <article class="work-row"><h3><a href="/research/auditory-modelling/">Computational auditory modelling</a></h3><div><p>In collaboration with LUMC, I develop computational methods for cochlear-implant research. This includes efficient auditory-nerve models and machine-learning surrogates for optimizing stimulation waveforms.</p><p>I also developed NeuroVoc, which reconstructs sound from simulated auditory-nerve activity so that model output can be evaluated through audio and perceptual tests.</p><a class="text-link" href="/research/auditory-modelling/#listen">Auditory modelling and an audio example</a></div></article>
+  </section>
+  <section class="home-publications shell"><div class="section-heading"><h2>Selected publications</h2><a href="/publications/">Full publication list</a></div>{featured.map(p => <Publication publication={p} compact />)}</section>
+</Layout>

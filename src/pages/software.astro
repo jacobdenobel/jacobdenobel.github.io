@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { software } from '../data/profile';
+---
+<Layout title="Research software">
+  <section class="page-heading shell"><p class="eyebrow">Open-source software</p><h1>Software</h1><p>I develop and contribute to the research software listed below. These tools are used for optimization, benchmarking, and computational auditory modelling.</p></section>
+  <section class="shell software-list">{software.map((s, index) => <article><div class="software-heading"><p class="eyebrow">{s.category}</p><h2>{s.name}</h2><span class="language-label">{s.language}</span></div><div><p class="software-description">{s.description}</p><p class="contribution"><strong>My contribution.</strong> {s.contribution}</p><div class="inline-links"><a href={s.github}>GitHub repository</a>{s.docs && <a href={s.docs}>{s.name.includes('IOHinspector') ? 'IOHanalyzer' : 'Documentation'}</a>}<a href={s.research}>Related research</a></div></div></article>)}</section>
+</Layout>

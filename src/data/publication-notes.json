@@ -1,0 +1,14 @@
+{
+  "denobel2025modcma": {"topics":["Optimization","Software"],"code":"https://github.com/IOHprofiler/ModularCMAES","selected":true},
+  "denobel2026integer": {"topics":["Optimization"],"selected":true},
+  "denobel2025abnormal": {"topics":["Optimization"],"selected":true},
+  "denobel2024avoiding": {"topics":["Optimization"],"code":"https://github.com/IOHprofiler/ModularCMAES"},
+  "denobel2024ecta": {"topics":["Optimization"],"award":"Best Paper Award · ECTA / IJCCI 2024"},
+  "de2024iohexperimenter": {"topics":["Benchmarking","Software"],"code":"https://github.com/IOHprofiler/IOHexperimenter","selected":true},
+  "vermetten2025iohinspector": {"topics":["Benchmarking","Software"],"code":"https://github.com/IOHprofiler/IOHinspector"},
+  "denobel2025spikes": {"topics":["Auditory modelling","Software"],"code":"https://github.com/jacobdenobel/NeuroVoc","selected":true},
+  "denobel2024biophysics": {"topics":["Auditory modelling"],"code":"https://github.com/jacobdenobel/PHAST"},
+  "denobel2023optimizing": {"topics":["Auditory modelling","Optimization"]},
+  "kang2026hydrogen": {"topics":["Applications"]},
+  "patel2025design": {"topics":["Applications","Optimization"]}
+}

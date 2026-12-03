@@ -1,0 +1,17 @@
+---
+const { publication: p, compact = false } = Astro.props;
+---
+<article class:list={['publication', { compact }]} data-publication data-search={`${p.title} ${p.authors.join(' ')} ${p.venue} ${p.year}`.toLowerCase()} data-category={p.category} data-topics={p.topics.join('|')} data-year={p.year}>
+  <div class="pub-main">
+    <p class="pub-meta">{p.year}<span aria-hidden="true"> · </span>{p.venue || p.category}</p>
+    <h3>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+    {!compact && <p class="pub-authors">{p.authors.map((name: string, index: number) => <Fragment>{index > 0 && ', '}{/de Nobel/i.test(name) ? <strong>{name}</strong> : name}</Fragment>)}</p>}
+    {p.award && <p class="award-tag">{p.award}</p>}
+    <div class="pub-links">
+      {p.url && <a href={p.url}>{p.doi ? 'Paper / DOI' : 'Paper'}</a>}
+      {p.code && <a href={p.code}>Code</a>}
+      {!compact && <details class="bibtex"><summary>BibTeX</summary><pre><code>{p.raw}</code></pre><button type="button" class="copy-bib" data-bib={p.raw}>Copy citation</button></details>}
+    </div>
+  </div>
+  {!compact && <span class="pub-category">{p.category}</span>}
+</article>
