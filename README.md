@@ -1,4 +1,4 @@
-# Jacob de Nobel - personal website
+# Jacob de Nobel — personal website
 
 A static Astro website for research, publications, scientific software, and CVs.
 Designed for GitHub Pages at **https://jacobdenobel.github.io/**.
@@ -57,12 +57,12 @@ The buttons at the top switch all eight content pages between the three styles. 
 
 Publication type is read from the BibTeX `keywords` field (`journal`, `conference`, `preprint`, `tutorial`, or `data`). Adding a BibTeX entry updates the year groups, search, filters, and citation export automatically. Curated code links and awards are optional. The homepage selects Integer Natural Evolution Strategies, NeuroVoc, and Modular CMA-ES by citation key.
 
-There are no runtime API calls to Google Scholar or GitHub, no analytics, and no contact-form service. Search and filters run locally in the visitor's browser. Audio is loaded only when requested.
+There are no runtime API calls to Google Scholar or GitHub, no analytics, and no contact-form service. Search and filters run locally in the visitor’s browser. Audio is loaded only when requested.
 
 ## Asset provenance
 
 - Portrait: hiking photo supplied by Jacob de Nobel. The original photograph is preserved; CSS frames a square crop around his face without stretching it.
-- NeuroVoc pipeline and audio: https://github.com/jacobdenobel/NeuroVoc, main branch (source tree `b5004bfb209037bca1956244bc0ddfecfa22dd48`). Audio files are `data/Choice.wav` and `data/Choice_phast_specres_reconstructed_healthy.wav`. The repository's MIT license is retained at `public/audio/NEUROVOC-LICENSE.txt`.
+- NeuroVoc pipeline and audio: https://github.com/jacobdenobel/NeuroVoc, main branch (source tree `b5004bfb209037bca1956244bc0ddfecfa22dd48`). Audio files are `data/Choice.wav` and `data/Choice_phast_specres_reconstructed_healthy.wav`. The repository’s MIT license is retained at `public/audio/NEUROVOC-LICENSE.txt`.
 - Modular CMA-ES figure: `docs/assets/performance/matrix_adaptations.png` from https://github.com/IOHprofiler/ModularCMAES. It is an unchanged software benchmark figure; setup and reproduction instructions are in `docs/performance.md`. The project MIT license is retained at `public/images/MODCMA-LICENSE.txt`.
 - The social preview and favicon are simple text graphics created for the website.
 
