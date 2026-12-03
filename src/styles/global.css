@@ -32,8 +32,8 @@
   .site-content { min-width:0; }
   .shell { width:100%; }
   .site-header { position:sticky; top:40px; align-self:start; font-family:var(--heading); }
-  .profile-picture { display:block; width:96px; margin-bottom:1.1rem; }
-  .profile-picture img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:2px; }
+  .profile-picture { display:block; position:relative; width:96px; aspect-ratio:1; overflow:hidden; border-radius:2px; margin-bottom:1.1rem; }
+  .profile-picture img { position:absolute; width:200%; max-width:none; height:auto; top:-20%; left:0; }
   .wordmark { font-size:1.3rem; font-weight:600; color:var(--ink); text-decoration:none; }
   .header-role { font-size:.875rem; line-height:1.6; margin-top:.6rem; color:var(--muted); }
   nav { display:flex; flex-direction:column; align-items:flex-start; margin-top:1.6rem; gap:.3rem; }

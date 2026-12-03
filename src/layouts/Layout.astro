@@ -31,7 +31,7 @@ const pageTitle = title === 'Home' ? 'Jacob de Nobel' : title + ' | Jacob de Nob
     <div class="site-frame">
       <header class="site-header">
         <div class="header-profile">
-          <a class="profile-picture" href="/" aria-label="Jacob de Nobel, home"><img src="/images/jacob-de-nobel-full.png" width="240" height="240" alt="Jacob de Nobel" /></a>
+          <a class="profile-picture" href="/" aria-label="Jacob de Nobel, home"><img src="/images/jacob-de-nobel-hiking.jpeg" width="3088" height="2316" alt="Jacob de Nobel hiking in the mountains" /></a>
           <div class="profile-text"><a class="wordmark" href="/">Jacob de Nobel</a><p class="header-role">Postdoctoral researcher<br />LIACS, Leiden University</p></div>
         </div>
         <nav aria-label="Main navigation">{navigation.map(([href, label]) => <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}</nav>
@@ -39,7 +39,7 @@ const pageTitle = title === 'Home' ? 'Jacob de Nobel' : title + ' | Jacob de Nob
       </header>
       <div class="site-content">
         <main id="main"><slot /></main>
-        <footer class="site-footer shell"><p>Jacob de Nobel · LIACS, Leiden University</p><div class="footer-links"><a href={'mailto:' + profile.email}>{profile.email}</a><a href={profile.orcid}>ORCID</a></div></footer>
+        <footer class="site-footer shell"><p>Jacob de Nobel � LIACS, Leiden University</p><div class="footer-links"><a href={'mailto:' + profile.email}>{profile.email}</a><a href={profile.orcid}>ORCID</a></div></footer>
       </div>
     </div>
   </body>
